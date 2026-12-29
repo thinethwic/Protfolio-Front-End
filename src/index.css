@@ -484,7 +484,7 @@
 
   @media (max-width: 640px) {
     .new-year-card-year {
-      transform: translateY(-10px);
+      transform: translateY(10px);
     }
 
     .new-year-firework-one {
