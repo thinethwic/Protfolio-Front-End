@@ -37,7 +37,7 @@ function Navigation() {
           )}
         >
           <Link to="/" className="group relative flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-black/8 bg-gradient-to-br from-sky-500/16 to-violet-500/16 font-semibold text-slate-900 dark:border-white/10 dark:text-white">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-amber-500/25 bg-gradient-to-br from-amber-400/25 to-emerald-500/20 font-semibold text-foreground shadow-[0_8px_24px_rgba(217,119,6,0.12)] dark:border-amber-100/10 dark:text-white">
               {siteData.personal.initials}
             </span>
             <div className="hidden sm:block">
@@ -66,7 +66,7 @@ function Navigation() {
                   {active ? (
                     <motion.span
                       layoutId="nav-indicator"
-                      className="absolute inset-0 rounded-full border border-black/8 bg-black/[0.04] dark:border-white/10 dark:bg-white/[0.06]"
+                      className="absolute inset-0 rounded-full border border-amber-600/15 bg-amber-500/[0.08] dark:border-amber-100/10 dark:bg-amber-300/[0.08]"
                       transition={{
                         type: "spring",
                         stiffness: 360,
@@ -75,7 +75,7 @@ function Navigation() {
                     />
                   ) : null}
                   <span className="relative z-10">{item.name}</span>
-                  <span className="absolute bottom-1 left-1/2 h-px w-0 -translate-x-1/2 bg-gradient-to-r from-transparent via-sky-300 to-transparent transition-all duration-300 group-hover:w-10" />
+                  <span className="absolute bottom-1 left-1/2 h-px w-0 -translate-x-1/2 bg-gradient-to-r from-transparent via-amber-300 to-transparent transition-all duration-300 group-hover:w-10" />
                 </Link>
               );
             })}

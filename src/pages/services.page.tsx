@@ -114,13 +114,13 @@ function ServicesPage() {
           <Reveal delay={0.08}>
             <div className="glass-panel relative overflow-hidden rounded-[36px] p-6 sm:p-8">
               <div className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-black/10 to-transparent dark:via-white/20" />
-              <div className="absolute right-6 top-6 rounded-full border border-sky-500/16 bg-sky-500/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.28em] text-sky-700 dark:text-sky-200">
+              <div className="absolute right-6 top-6 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.28em] text-emerald-800 dark:text-emerald-200">
                 Trusted workflow
               </div>
 
               <div className="max-w-xl space-y-6">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-sky-700/80 dark:text-sky-200/70">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-amber-800/80 dark:text-amber-200/80">
                     What clients get
                   </p>
                   <h2 className="mt-4 text-3xl font-semibold tracking-[-0.05em] text-foreground dark:text-white sm:text-4xl">
@@ -163,24 +163,24 @@ function ServicesPage() {
               <Reveal key={service.title} delay={index * 0.05}>
                 <article className="glass-panel group rounded-[36px] p-6 transition-transform duration-300 hover:-translate-y-1 sm:p-7">
                   <div className="flex items-start justify-between gap-4">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-[22px] border border-black/6 bg-gradient-to-br from-sky-400/18 via-white to-violet-400/16 text-sky-700 shadow-[0_14px_34px_rgba(15,23,42,0.08)] dark:border-white/10 dark:from-sky-400/18 dark:via-white/[0.06] dark:to-violet-400/16 dark:text-white dark:shadow-none">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-[22px] border border-amber-500/15 bg-gradient-to-br from-amber-400/20 via-white to-emerald-400/15 text-amber-800 shadow-[0_14px_34px_rgba(80,60,20,0.08)] dark:border-amber-100/10 dark:from-amber-400/18 dark:via-white/[0.06] dark:to-emerald-400/16 dark:text-white dark:shadow-none">
                       <Icon className="h-7 w-7" />
                     </div>
-                    <Badge className="rounded-full border border-black/6 bg-black/[0.03] px-3 py-1 text-foreground/78 dark:border-white/10 dark:bg-white/[0.06] dark:text-sky-200">
+                    <Badge                     className="rounded-full border border-amber-900/10 bg-black/[0.03] px-3 py-1 text-foreground/78 dark:border-amber-100/10 dark:bg-white/[0.06] dark:text-amber-200">
                       {index + 1 < 10 ? `0${index + 1}` : index + 1}
                     </Badge>
                   </div>
 
                   <div className="mt-6 flex items-start justify-between gap-4">
                     <div>
-                      <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-sky-700/80 dark:text-sky-200/70">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-amber-800/80 dark:text-amber-200/80">
                         Tailored offering
                       </p>
                       <h2 className="mt-3 max-w-md text-2xl font-semibold tracking-[-0.04em] text-foreground dark:text-white">
                         {service.title}
                       </h2>
                     </div>
-                    <Sparkles className="mt-1 h-4 w-4 text-sky-500/70 dark:text-sky-300" />
+                    <Sparkles className="mt-1 h-4 w-4 text-amber-600/80 dark:text-amber-300" />
                   </div>
 
                   <p className="mt-4 text-base leading-8 text-foreground/76 dark:text-slate-300">
@@ -198,7 +198,7 @@ function ServicesPage() {
                             key={item}
                             className="flex items-start gap-3 rounded-[18px] border border-black/6 bg-white/72 px-4 py-3 shadow-[0_8px_18px_rgba(15,23,42,0.04)] dark:border-white/8 dark:bg-white/[0.04] dark:shadow-none"
                           >
-                            <span className="mt-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-300">
+                            <span className="mt-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
                               <Check className="h-3.5 w-3.5" />
                             </span>
                             <p className="text-sm leading-7 text-foreground/76 dark:text-slate-300">
@@ -238,10 +238,10 @@ function ServicesPage() {
           {siteData.servicesPage.process.map((step, index) => (
             <Reveal key={step.step} delay={index * 0.05}>
               <div className="glass-panel relative rounded-[30px] p-6">
-                <div className="absolute right-5 top-5 text-4xl font-semibold tracking-[-0.08em] text-sky-500/10 dark:text-sky-300/10">
+                <div className="absolute right-5 top-5 text-4xl font-semibold tracking-[-0.08em] text-amber-600/15 dark:text-amber-300/15">
                   {step.step}
                 </div>
-                <p className="font-mono text-xs uppercase tracking-[0.26em] text-sky-700 dark:text-sky-200">
+                <p className="font-mono text-xs uppercase tracking-[0.26em] text-amber-800 dark:text-amber-200">
                   Step {step.step}
                 </p>
                 <h3 className="mt-4 text-xl font-semibold text-foreground dark:text-white">
@@ -259,10 +259,10 @@ function ServicesPage() {
       <section className="section-shell">
         <Reveal>
           <div className="glass-panel relative overflow-hidden rounded-[40px] p-8 sm:p-10">
-            <div className="absolute inset-y-0 right-0 hidden w-1/3 bg-gradient-to-l from-sky-500/8 via-violet-500/6 to-transparent lg:block" />
+            <div className="absolute inset-y-0 right-0 hidden w-1/3 bg-gradient-to-l from-amber-500/10 via-emerald-500/8 to-transparent lg:block" />
             <div className="relative grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-sky-700 dark:text-sky-200">
+                <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-amber-800 dark:text-amber-200">
                   Start a project
                 </p>
                 <h2 className="mt-4 text-3xl font-semibold tracking-[-0.05em] text-foreground dark:text-white sm:text-4xl">

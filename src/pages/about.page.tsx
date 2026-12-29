@@ -24,7 +24,7 @@ const interestIcons = {
 
 function AboutPage() {
   const stats = [
-    { value: "3.90", label: "Current GPA" },
+    { value: "3.94", label: "Current OGPA" },
     { value: "7+", label: "Shipped projects" },
     { value: "4", label: "Core stacks" },
     { value: "24h", label: "Avg. response rhythm" },
@@ -41,7 +41,7 @@ function AboutPage() {
         <div className="mt-10 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal>
             <div className="glass-panel rounded-[34px] p-7 sm:p-8">
-              <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-sky-200/70">
+              <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-amber-200/80">
                 Journey
               </p>
               <div className="mt-6 space-y-5 text-base leading-8 text-foreground/74 dark:text-slate-300">
@@ -55,7 +55,7 @@ function AboutPage() {
           <Reveal delay={0.08}>
             <div className="grid gap-6">
               <div className="glass-panel rounded-[34px] p-7">
-                <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-sky-200/70">
+                <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-amber-200/80">
                   Snapshot
                 </p>
                 <div className="mt-6 grid grid-cols-2 gap-4">
@@ -67,7 +67,9 @@ function AboutPage() {
                       <p className="text-3xl font-semibold tracking-[-0.05em] text-foreground dark:text-white">
                         {stat.value}
                       </p>
-                      <p className="mt-2 text-sm text-muted-foreground">{stat.label}</p>
+                      <p className="mt-2 text-sm text-muted-foreground">
+                        {stat.label}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -75,10 +77,10 @@ function AboutPage() {
 
               <div className="glass-panel rounded-[34px] p-7">
                 <div className="flex items-center justify-between">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-sky-200/70">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-amber-200/80">
                     Experience highlights
                   </p>
-                  <Sparkles className="h-4 w-4 text-sky-300" />
+                  <Sparkles className="h-4 w-4 text-amber-300" />
                 </div>
                 <div className="mt-5 space-y-4">
                   {siteData.timeline.slice(0, 3).map((item) => (
@@ -87,8 +89,12 @@ function AboutPage() {
                       className="flex items-start justify-between gap-4 rounded-[24px] border border-white/8 bg-white/[0.03] p-4"
                     >
                       <div>
-                        <p className="font-medium text-foreground dark:text-white">{item.title}</p>
-                        <p className="mt-1 text-sm text-muted-foreground">{item.company}</p>
+                        <p className="font-medium text-foreground dark:text-white">
+                          {item.title}
+                        </p>
+                        <p className="mt-1 text-sm text-muted-foreground">
+                          {item.company}
+                        </p>
                       </div>
                       <Badge className="rounded-full border border-black/6 bg-black/[0.03] text-foreground/78 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200">
                         {item.startDate}
@@ -116,9 +122,11 @@ function AboutPage() {
                   <h3 className="text-2xl font-semibold tracking-[-0.04em] text-foreground dark:text-white">
                     {value.title}
                   </h3>
-                  <ArrowUpRight className="h-5 w-5 text-slate-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-sky-300" />
+                  <ArrowUpRight className="h-5 w-5 text-slate-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-amber-300" />
                 </div>
-                <p className="mt-4 leading-7 text-foreground/72 dark:text-slate-300">{value.description}</p>
+                <p className="mt-4 leading-7 text-foreground/72 dark:text-slate-300">
+                  {value.description}
+                </p>
               </div>
             </Reveal>
           ))}
@@ -173,7 +181,9 @@ function AboutPage() {
                     key={item.title}
                     className="rounded-[24px] border border-black/6 bg-black/[0.03] p-4 dark:border-white/8 dark:bg-black/20"
                   >
-                    <p className="font-medium text-foreground dark:text-white">{item.title}</p>
+                    <p className="font-medium text-foreground dark:text-white">
+                      {item.title}
+                    </p>
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">
                       {item.body}
                     </p>
@@ -198,7 +208,7 @@ function AboutPage() {
             return (
               <Reveal key={interest.name} delay={index * 0.06}>
                 <div className="glass-panel rounded-[30px] p-6">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/[0.06] text-sky-200">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-400/10 text-amber-200">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="mt-5 text-xl font-semibold text-foreground dark:text-white">

@@ -11,6 +11,7 @@ import {
   Rocket,
   Sparkles,
 } from "lucide-react";
+import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -18,6 +19,8 @@ import TypingHeading from "@/components/shared/TypingHeading";
 import Reveal from "@/components/shared/Reveal";
 import SectionIntro from "@/components/shared/SectionIntro";
 import { siteData } from "@/data/mockData";
+
+const Portrait3D = lazy(() => import("@/components/shared/Portrait3D"));
 
 const homeSkillIcons = {
   code: Code2,
@@ -38,6 +41,11 @@ function HomePage() {
       project.id as 1 | 2 | 3,
     ),
   );
+  const stats = [
+    { label: "Projects launched", value: "07" },
+    { label: "Years building", value: "04+" },
+    { label: "Design systems", value: "05" },
+  ];
 
   const downloadResume = () => {
     const link = document.createElement("a");
@@ -97,90 +105,58 @@ function HomePage() {
           </div>
 
           <Reveal delay={0.1} className="relative">
-            <div className="relative overflow-hidden rounded-[38px] border border-black/8 bg-white/80 p-4 shadow-[0_30px_80px_rgba(15,23,42,0.12)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.04] dark:shadow-[0_24px_80px_rgba(6,10,24,0.42)]">
-              <div className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-black/10 to-transparent dark:via-white/30" />
-              <div className="absolute right-5 top-5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.28em] text-emerald-700 dark:text-emerald-200">
-                Open to work
-              </div>
-
-              <div className="grid gap-4 lg:grid-rows-[auto_1fr_auto]">
-                <div className="flex items-start justify-between gap-4 px-3 pt-3">
-                  <div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-sky-700/80 dark:text-sky-200/70">
-                      Personal brand
-                    </p>
-                    <p className="mt-3 max-w-sm text-sm leading-7 text-foreground/72 dark:text-slate-300">
-                      Blending product thinking, motion, and frontend craft to
-                      build elegant developer experiences.
-                    </p>
-                  </div>
+            <Suspense
+              fallback={
+                <div className="portrait-3d-stage portrait-3d-loading" role="status">
+                  Preparing your 3D portrait
                 </div>
+              }
+            >
+              <Portrait3D />
+            </Suspense>
+          </Reveal>
+        </div>
 
-                <div className="relative mx-auto flex w-full max-w-[28rem] justify-center overflow-hidden rounded-[32px] border border-black/6 bg-gradient-to-br from-sky-100 via-white to-violet-100 p-4 dark:border-white/10 dark:from-sky-400/15 dark:via-slate-950 dark:to-violet-400/10">
-                  <div className="absolute inset-x-10 top-0 h-32 rounded-full bg-sky-300/30 blur-3xl dark:bg-sky-400/20" />
-                  <img
-                    src={siteData.personal.avatarUrl}
-                    alt={siteData.personal.fullName}
-                    className="relative z-10 h-[26rem] w-full rounded-[28px] object-cover object-top shadow-[0_22px_60px_rgba(15,23,42,0.18)] sm:h-[34rem]"
-                  />
-                </div>
-
-                <div className="grid gap-4 px-3 pb-3 sm:grid-cols-[1.1fr_0.9fr]">
-                  <div className="grid gap-4 sm:grid-cols-3 sm:col-span-2">
-                    {[
-                      { label: "Projects launched", value: "07" },
-                      { label: "Years building", value: "04+" },
-                      { label: "Design systems", value: "05" },
-                    ].map((stat) => (
-                      <div
-                        key={stat.label}
-                        className="rounded-[24px] border border-black/6 bg-white/70 p-4 shadow-[0_10px_28px_rgba(15,23,42,0.08)] dark:border-white/10 dark:bg-black/20 dark:shadow-none"
-                      >
-                        <p className="text-2xl font-semibold tracking-[-0.05em] text-foreground dark:text-white">
-                          {stat.value}
-                        </p>
-                        <p className="mt-2 text-sm text-muted-foreground">
-                          {stat.label}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="rounded-[28px] border border-black/6 bg-white/72 p-5 shadow-[0_10px_28px_rgba(15,23,42,0.08)] dark:border-white/10 dark:bg-black/20 dark:shadow-none">
-                    <div className="mb-4 flex items-center gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-500/10 text-sky-700 dark:text-sky-200">
-                        <BriefcaseBusiness className="h-5 w-5" />
-                      </span>
-                      <div>
-                        <p className="text-sm font-medium text-foreground dark:text-white">
-                          Current focus
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                          React interfaces and SaaS-style UX.
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {[
-                        "React",
-                        "TypeScript",
-                        "Framer Motion",
-                        "Tailwind CSS",
-                      ].map((tag) => (
-                        <Badge
-                          key={tag}
-                          variant="secondary"
-                          className="rounded-full border border-black/6 bg-black/[0.03] px-3 py-1 text-foreground/75 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200"
-                        >
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="glass-panel rounded-[26px] p-5 transition-transform duration-300 hover:-translate-y-1"
+            >
+              <p className="text-3xl font-semibold tracking-[-0.06em] text-amber-700 dark:text-amber-200">
+                {stat.value}
+              </p>
+              <p className="mt-2 text-sm text-muted-foreground">{stat.label}</p>
+            </div>
+          ))}
+          <div className="glass-panel rounded-[26px] p-5">
+            <div className="mb-3 flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+                <BriefcaseBusiness className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="text-sm font-medium text-foreground dark:text-white">
+                  Current focus
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  React interfaces and SaaS UX
+                </p>
               </div>
             </div>
-          </Reveal>
+            <div className="flex flex-wrap gap-2">
+              {["React", "TypeScript", "Framer Motion", "Tailwind CSS"].map(
+                (tag) => (
+                  <Badge
+                    key={tag}
+                    variant="secondary"
+                    className="rounded-full border border-amber-900/10 px-3 py-1 text-foreground/75 dark:border-amber-100/10 dark:text-slate-200"
+                  >
+                    {tag}
+                  </Badge>
+                ),
+              )}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -197,7 +173,7 @@ function HomePage() {
             return (
               <Reveal key={skill.name} delay={index * 0.08}>
                 <div className="group rounded-[30px] border border-black/8 bg-white/75 p-6 shadow-[0_16px_40px_rgba(15,23,42,0.08)] transition-transform duration-300 hover:-translate-y-1 dark:border-white/10 dark:bg-white/[0.04] dark:shadow-none">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500/15 to-violet-500/15 text-sky-700 dark:text-white">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500/15 to-emerald-500/15 text-amber-800 dark:text-white">
                     <Icon className="h-6 w-6" />
                   </div>
                   <h3 className="mt-6 text-2xl font-semibold tracking-[-0.04em] text-foreground dark:text-white">
@@ -233,7 +209,7 @@ function HomePage() {
                 </div>
                 <div className="p-6 sm:p-8">
                   <div className="flex items-center justify-between gap-4">
-                    <Badge className="rounded-full bg-sky-500/10 px-3 py-1 text-sky-700 dark:text-sky-200">
+                    <Badge className="rounded-full bg-amber-500/10 px-3 py-1 text-amber-800 dark:text-amber-200">
                       {project.category}
                     </Badge>
                     <div className="flex gap-2">

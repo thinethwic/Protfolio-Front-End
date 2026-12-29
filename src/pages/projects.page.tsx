@@ -248,7 +248,7 @@ function ProjectsPage() {
               placeholder="Search by name, stack, or category"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="h-12 w-full rounded-full border border-black/8 bg-white/80 pl-11 pr-4 text-sm text-foreground outline-none transition focus:border-sky-500/40 dark:border-white/10 dark:bg-white/[0.03] dark:text-white"
+              className="h-12 w-full rounded-full border border-amber-950/10 bg-white/80 pl-11 pr-4 text-sm text-foreground outline-none transition focus:border-amber-500/50 dark:border-amber-100/10 dark:bg-white/[0.03] dark:text-white"
             />
           </div>
         </Reveal>
@@ -266,13 +266,13 @@ function ProjectsPage() {
                     className="h-full w-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-tr from-slate-950/45 via-transparent to-transparent dark:from-slate-950/90 dark:via-slate-950/20" />
-                  <div className="absolute left-6 top-6 rounded-full border border-black/8 bg-white/78 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.28em] text-sky-800 shadow-[0_10px_28px_rgba(15,23,42,0.08)] backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/60 dark:text-sky-200/75 dark:shadow-none">
+                  <div className="absolute left-6 top-6 rounded-full border border-amber-500/20 bg-white/78 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.28em] text-amber-900 shadow-[0_10px_28px_rgba(15,23,42,0.08)] backdrop-blur-xl dark:border-amber-100/10 dark:bg-slate-950/60 dark:text-amber-200/85 dark:shadow-none">
                     Featured spotlight
                   </div>
                 </div>
 
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <Badge className="rounded-full bg-sky-500/10 px-3 py-1 text-sky-700 dark:text-sky-200">
+                  <Badge className="rounded-full bg-amber-500/10 px-3 py-1 text-amber-800 dark:text-amber-200">
                     {featuredProject.category}
                   </Badge>
                   <h2 className="mt-6 text-balance text-4xl font-semibold tracking-[-0.06em] text-foreground dark:text-white">

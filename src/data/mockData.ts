@@ -104,7 +104,7 @@ export const siteData = {
     location: "No 74, Matara Road, Kamburupitiya",
     linkedinUrl: "https://www.linkedin.com/in/thineth-wick/",
     footerText: "Built with React & Tailwind CSS",
-    copyright: "© 2026 Thineth Wickramarachchi. All rights reserved.",
+    copyright: "© 2027 Thineth Wickramarachchi. All rights reserved.",
     responseTime:
       "I typically respond to messages within 24 hours during business days.",
   },
@@ -133,7 +133,7 @@ export const siteData = {
     {
       name: "Twitter",
       icon: "twitter",
-      href: "https://twitter.com/",
+      href: "https://twitter.com/thinethwic",
       description: "Follow my thoughts",
     },
     {
@@ -406,8 +406,8 @@ export const siteData = {
       image: "https://storage.googleapis.com/portfolio_thineth/CIC_Intranet.png",
       tags: ["React", "Java Spring Boot", "JWT", "Google Cloud"],
       category: "Full-Stack",
-      github: "",
-      demo: "",
+      github: "https://github.com/thinethwic/cic-intranet-project.git",
+      demo: "https://cicintranet.netlify.app/",
       features: [
         "Department-wise authentication and role-based access control",
         "Full ticketing system with automatic email notifications to department HODs",
@@ -641,6 +641,7 @@ export const siteData = {
       title: "Tools & DevOps",
       icon: "palette",
       skills: [
+        { name: "Linux", level: 85, years: 1 },
         { name: "Git/GitHub", level: 95, years: 4 },
         { name: "AWS", level: 75, years: 2 },
         { name: "Vite", level: 85, years: 1 },
@@ -660,6 +661,12 @@ export const siteData = {
   } satisfies Record<string, SkillCategory>,
   certifications: [
 
+    {
+      name: "OPS (DevOps/TechOps) Practitioner Masterclass",
+      issuer: "IDET - Institute of Digital Engineering Technology",
+      year: "Sep 2026",
+      credentialId: "CRD-9DSC7CPR",
+    },
     {
       name: "Java OOP & Spring Boot Backend Engineer",
       issuer: "STEM Link",
@@ -706,7 +713,7 @@ export const siteData = {
     description:
       "A chronological overview of my educational background, professional experience, and key milestones that have shaped my career in technology.",
     legend: [
-      { label: "Work Experience", colorClass: "bg-blue-500" },
+      { label: "Work Experience", colorClass: "bg-amber-500" },
       { label: "Education", colorClass: "bg-green-500" },
       { label: "Certifications", colorClass: "bg-yellow-500" },
     ],
@@ -720,10 +727,10 @@ export const siteData = {
     {
       id: 1,
       type: "work",
-      title: "Intern - Software Engineer",
+      title: "Contract - Software Engineer",
       company: "CIC Feeds (Pvt) LTD",
       location: "Ekala, Sri Lanaka",
-      startDate: "2026 March",
+      startDate: "2026 August",
       endDate: "Present",
       description:
         "",
@@ -733,6 +740,20 @@ export const siteData = {
     },
     {
       id: 2,
+      type: "work",
+      title: "Intern - Software Engineer",
+      company: "CIC Feeds (Pvt) LTD",
+      location: "Ekala, Sri Lanaka",
+      startDate: "2026 March",
+      endDate: "2026 August",
+      description:
+        "",
+      achievements: ["Completed two Project, IT Asset Tool, CIC Intranet Project"],
+      technologies: ["Java Spring Boot", "PostgreSQL", "Hibernate", "Ubuntu", "Lunux"],
+      icon: "briefcase",
+    },
+    {
+      id: 3,
       type: "work",
       title: "Volunteer - Software Developer",
       company: "BinaryCode Solutions (Pvt) LTD",
@@ -747,7 +768,7 @@ export const siteData = {
     },
 
     {
-      id: 3,
+      id: 4,
       type: "work",
       title: "Intern - Database Management",
       company: "Nekfa Australia (Pvt) Limited",
@@ -765,7 +786,7 @@ export const siteData = {
       icon: "briefcase",
     },
     {
-      id: 4,
+      id: 5,
       type: "work",
       title: "IT System Technician",
       company: "Wickramarachchi Distributors (Pvt) LTD",
@@ -783,7 +804,7 @@ export const siteData = {
       icon: "briefcase",
     },
     {
-      id: 5,
+      id: 6,
       type: "certification",
       title:
         "Early Detection and Management of Depression Among University Students",
@@ -801,7 +822,7 @@ export const siteData = {
       icon: "award",
     },
     {
-      id: 6,
+      id: 7,
       type: "education",
       title:
         "Bachelor of Health Science (BHSc) Hons in Health Information Communication Technology (HICT)",
@@ -813,7 +834,7 @@ export const siteData = {
       description:
         "Learning OOP, web development, data structures and algorithms, ASP.NET, MERN stack, AI/ML, and health information management.",
       achievements: [
-        "Current GPA 3.90 up to 3rd year",
+        "Current OGPA 3.94",
         "Former President of the Technological Advancement Society",
       ],
       technologies: [
@@ -829,7 +850,7 @@ export const siteData = {
       icon: "graduation-cap",
     },
     {
-      id: 7,
+      id: 8,
       type: "education",
       title:
         "Certificate in Advanced Multimedia Web Design & Development Techniques",
@@ -844,7 +865,7 @@ export const siteData = {
       icon: "graduation-cap",
     },
     {
-      id: 8,
+      id: 9,
       type: "education",
       title: "Advanced Level Examination",
       company: "Rahula College Matara",

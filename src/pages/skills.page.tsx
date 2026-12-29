@@ -48,6 +48,7 @@ const skillLogoMap: Record<string, string> = {
   Prototyping: "https://cdn.simpleicons.org/framer/0055FF",
   "User Research": "https://cdn.simpleicons.org/notion/000000",
   PostgreSQL: "https://cdn.simpleicons.org/postgresql/4169E1",
+  Linux: "https://cdn.simpleicons.org/linux/FCC624",
 };
 
 function SkillLogo({ skillName }: { skillName: string }) {
@@ -100,7 +101,7 @@ function SkillsPage() {
                 <div className="glass-panel rounded-[32px] p-6 sm:p-7">
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400/18 to-violet-400/18 text-sky-700 dark:text-white">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400/20 to-emerald-400/20 text-amber-800 dark:text-white">
                         <Icon className="h-6 w-6" />
                       </div>
                       <div>
@@ -112,7 +113,7 @@ function SkillsPage() {
                         </p>
                       </div>
                     </div>
-                    <Sparkles className="h-4 w-4 text-sky-300" />
+                    <Sparkles className="h-4 w-4 text-amber-300" />
                   </div>
 
                   <div className="mt-8 space-y-5">
@@ -133,7 +134,7 @@ function SkillsPage() {
                               </p>
                             </div>
                           </div>
-                          <span className="text-sm font-medium text-sky-600 dark:text-sky-200">
+                          <span className="text-sm font-medium text-amber-700 dark:text-amber-200">
                             {skill.level}%
                           </span>
                         </div>
@@ -165,7 +166,7 @@ function SkillsPage() {
               <Reveal key={cert.name} delay={index * 0.06}>
                 <div className="glass-panel rounded-[28px] p-5">
                   <div className="flex items-start gap-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-400/10 text-sky-600 dark:text-sky-200">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-400/10 text-amber-700 dark:text-amber-200">
                       <Award className="h-5 w-5" />
                     </div>
                     <div className="flex-1">

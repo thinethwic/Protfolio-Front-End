@@ -27,8 +27,8 @@ function SectionIntro({
       )}
     >
       {badge ? (
-        <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-black/8 bg-white/70 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.28em] text-sky-800 shadow-[0_8px_24px_rgba(15,23,42,0.08)] dark:border-white/10 dark:bg-white/[0.04] dark:text-sky-200/80 dark:shadow-none">
-          <span className="h-1.5 w-1.5 rounded-full bg-sky-500 dark:bg-sky-400" />
+        <span className=        "mb-5 inline-flex items-center gap-2 rounded-full border border-amber-600/15 bg-amber-50/70 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.28em] text-amber-900 shadow-[0_8px_24px_rgba(80,60,20,0.08)] dark:border-amber-100/10 dark:bg-amber-200/[0.04] dark:text-amber-200/90 dark:shadow-none">
+          <span className="h-1.5 w-1.5 rounded-full bg-amber-500 dark:bg-amber-300" />
           {badge}
         </span>
       ) : null}

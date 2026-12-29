@@ -35,17 +35,17 @@ function ContactPage() {
     subject: "",
     message: "",
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isDraftReady, setIsDraftReady] = useState(false);
 
-  const handleSubmit = async (event: React.FormEvent) => {
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 1200));
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-    setFormData({ name: "", email: "", subject: "", message: "" });
-    window.setTimeout(() => setIsSubmitted(false), 3000);
+    const emailContent = new URLSearchParams({
+      subject: formData.subject,
+      body: `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`,
+    });
+
+    window.location.href = `mailto:${siteData.personal.email}?${emailContent.toString()}`;
+    setIsDraftReady(true);
   };
 
   const handleChange = (
@@ -69,7 +69,7 @@ function ContactPage() {
         <div className="grid gap-6 lg:grid-cols-[0.88fr_1.12fr]">
           <Reveal>
             <div className="glass-panel rounded-[34px] p-7">
-              <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-sky-200/70">
+              <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-amber-200/80">
                 Reach out
               </p>
               <div className="mt-8 space-y-4">
@@ -82,7 +82,7 @@ function ContactPage() {
                       href={item.href}
                       className="group flex items-start gap-4 rounded-[24px] border border-black/6 bg-black/[0.03] p-4 transition-colors hover:bg-black/[0.05] dark:border-white/8 dark:bg-black/20 dark:hover:bg-white/[0.04]"
                     >
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/[0.06] text-sky-200">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-400/10 text-emerald-200">
                         <Icon className="h-5 w-5" />
                       </div>
                       <div>
@@ -136,10 +136,13 @@ function ContactPage() {
                 </div>
               </div>
 
-              {isSubmitted ? (
-                <div className="mt-6 flex items-center gap-3 rounded-[24px] border border-emerald-400/20 bg-emerald-400/10 px-4 py-4 text-emerald-100">
+              {isDraftReady ? (
+                <div
+                  aria-live="polite"
+                  className="mt-6 flex items-center gap-3 rounded-[24px] border border-emerald-400/20 bg-emerald-400/10 px-4 py-4 text-emerald-100"
+                >
                   <CheckCircle2 className="h-5 w-5" />
-                  {siteData.contactPage.form.successMessage}
+                  Your email app should open with your message ready to send. Send it there to deliver it.
                 </div>
               ) : null}
 
@@ -155,6 +158,7 @@ function ContactPage() {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder={siteData.contactPage.form.placeholders.name}
+                      required
                     />
                   </div>
                   <div className="space-y-2">
@@ -168,6 +172,7 @@ function ContactPage() {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder={siteData.contactPage.form.placeholders.email}
+                      required
                     />
                   </div>
                 </div>
@@ -182,6 +187,7 @@ function ContactPage() {
                     value={formData.subject}
                     onChange={handleChange}
                     placeholder={siteData.contactPage.form.placeholders.subject}
+                    required
                   />
                 </div>
 
@@ -196,15 +202,14 @@ function ContactPage() {
                     onChange={handleChange}
                     className="min-h-[180px]"
                     placeholder={siteData.contactPage.form.placeholders.message}
+                    required
                   />
                 </div>
 
                 <div className="flex flex-wrap gap-3">
-                  <Button type="submit" size="lg" disabled={isSubmitting}>
+                  <Button type="submit" size="lg">
                     <Send className="h-4 w-4" />
-                    {isSubmitting
-                      ? siteData.contactPage.form.submittingLabel
-                      : siteData.contactPage.form.submitLabel}
+                    {siteData.contactPage.form.submitLabel}
                   </Button>
                   <Button variant="outline" size="lg" asChild>
                     <a href={`mailto:${siteData.personal.email}`}>

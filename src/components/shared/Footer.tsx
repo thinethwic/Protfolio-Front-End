@@ -15,7 +15,7 @@ function Footer() {
         <div className="glass-panel rounded-[32px] px-6 py-8 sm:px-8">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-xl space-y-3">
-              <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-sky-800/80 dark:text-sky-200/70">
+              <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-amber-800/80 dark:text-amber-200/80">
                 Crafted with precision
               </p>
               <h3 className="text-2xl font-semibold tracking-[-0.05em] text-foreground sm:text-3xl dark:text-white">

@@ -10,9 +10,9 @@ const iconMap = {
 };
 
 const colorMap = {
-  work: "from-sky-400/30 to-cyan-400/10 text-sky-200",
+  work: "from-amber-400/30 to-amber-400/10 text-amber-200",
   education: "from-emerald-400/30 to-teal-400/10 text-emerald-200",
-  certification: "from-violet-400/30 to-fuchsia-400/10 text-violet-200",
+  certification: "from-lime-400/30 to-emerald-400/10 text-lime-200",
 };
 
 function TimelinePage() {
@@ -28,7 +28,7 @@ function TimelinePage() {
 
       <section className="section-shell">
         <div className="relative mx-auto max-w-5xl">
-          <div className="absolute left-4 top-0 h-full w-px bg-gradient-to-b from-sky-400/40 via-white/10 to-transparent sm:left-1/2 sm:-translate-x-px" />
+          <div className="absolute left-4 top-0 h-full w-px bg-gradient-to-b from-amber-400/45 via-emerald-300/15 to-transparent sm:left-1/2 sm:-translate-x-px" />
           <div className="space-y-8">
             {siteData.timeline.map((item, index) => {
               const Icon = iconMap[item.icon];
@@ -75,7 +75,7 @@ function TimelinePage() {
                         <h2 className="mt-5 text-2xl font-semibold tracking-[-0.04em] text-foreground dark:text-white">
                           {item.title}
                         </h2>
-                        <p className="mt-2 text-sm text-sky-200">{item.company}</p>
+                        <p className="mt-2 text-sm text-amber-200">{item.company}</p>
                         <p className="mt-1 text-sm text-muted-foreground">{item.location}</p>
                         <p className="mt-5 leading-7 text-foreground/74 dark:text-slate-300">
                           {item.description}

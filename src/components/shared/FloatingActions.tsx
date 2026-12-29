@@ -7,7 +7,7 @@ function WhatsAppIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="h-5 w-5"
+      className="h-7 w-7"
       fill="currentColor"
       aria-hidden="true"
     >
@@ -40,7 +40,7 @@ function FloatingActions() {
   };
 
   return (
-    <div className="pointer-events-none fixed bottom-6 right-4 z-50 flex flex-col items-end gap-3 sm:bottom-8 sm:right-6">
+    <div className="pointer-events-none fixed bottom-5 right-4 z-50 flex flex-col items-end gap-3 sm:bottom-8 sm:right-6">
       <motion.a
         href={whatsappLink}
         target="_blank"
@@ -48,13 +48,11 @@ function FloatingActions() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-auto inline-flex items-center gap-3 rounded-full border border-emerald-500/20 bg-emerald-500 px-4 py-3 text-sm font-medium text-white shadow-[0_18px_40px_rgba(34,197,94,0.32)] transition-all hover:-translate-y-0.5 hover:bg-emerald-600"
+        className="pointer-events-auto inline-flex h-14 w-14 items-center justify-center rounded-full border border-emerald-400/30 bg-emerald-500 text-white shadow-[0_16px_36px_rgba(34,197,94,0.38)] transition-all hover:-translate-y-0.5 hover:bg-emerald-600 sm:h-auto sm:w-auto sm:gap-2.5 sm:px-4 sm:py-3"
         aria-label="Chat on WhatsApp"
       >
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/16">
-          <WhatsAppIcon />
-        </span>
-        <span className="hidden sm:inline">WhatsApp</span>
+        <WhatsAppIcon />
+        <span className="hidden text-sm font-medium sm:inline">WhatsApp</span>
       </motion.a>
 
       <motion.button
