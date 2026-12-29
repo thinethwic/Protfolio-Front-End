@@ -371,6 +371,7 @@ function NewYearGreeting() {
                     A NEW CHAPTER BEGINS
                   </text>
                   <text
+                    className="new-year-card-year"
                     x="300"
                     y="390"
                     textAnchor="middle"

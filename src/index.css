@@ -481,6 +481,42 @@
   .dark .new-year-watermark {
     color: rgb(252 211 77 / 0.1);
   }
+
+  @media (max-width: 640px) {
+    .new-year-card-year {
+      transform: translateY(-12px);
+    }
+
+    .new-year-firework-one {
+      right: 2%;
+      width: clamp(8rem, 34vw, 10rem);
+    }
+
+    .new-year-firework-two {
+      left: -2rem;
+      width: clamp(7rem, 30vw, 9rem);
+    }
+
+    .new-year-firework-three {
+      right: 5%;
+      bottom: 14%;
+      width: clamp(6rem, 25vw, 8rem);
+    }
+
+    .new-year-watermark {
+      right: auto;
+      bottom: 8%;
+      left: 50%;
+      color: rgb(217 119 6 / 0.14);
+      font-size: clamp(5.5rem, 27vw, 7.5rem);
+      transform: translateX(-50%);
+      animation: new-year-watermark-pulse 4s ease-in-out infinite;
+    }
+
+    .dark .new-year-watermark {
+      color: rgb(252 211 77 / 0.16);
+    }
+  }
 }
 
 @keyframes new-year-firework-pulse {
@@ -506,9 +542,23 @@
   }
 }
 
+@keyframes new-year-watermark-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translateX(-50%) scale(0.98);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.02);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .new-year-firework,
-  .new-year-confetti i {
+  .new-year-confetti i,
+  .new-year-watermark {
     animation: none;
   }
 }
