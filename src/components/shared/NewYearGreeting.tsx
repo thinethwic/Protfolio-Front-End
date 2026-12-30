@@ -125,7 +125,7 @@ function NewYearGreeting() {
   const [intro, setIntro] = useState("A NEW CHAPTER BEGINS");
   const [greeting, setGreeting] = useState("HAPPY NEW YEAR");
   const [closing, setClosing] = useState("WITH WARM WISHES");
-  const [signature, setSignature] = useState("https://thinethwic.netlify.app/");
+  const [signature, setSignature] = useState("https://www.thinethwic.online/");
   const [design, setDesign] = useState<CardDesign>(initialCardDesign);
   const [cardError, setCardError] = useState("");
   const [cardStatus, setCardStatus] = useState("");
@@ -604,7 +604,7 @@ function NewYearGreeting() {
                           value={signature}
                           onChange={(event) => setSignature(event.target.value)}
                           disabled={
-                            signature === "https://thinethwic.netlify.app/"
+                            signature === "https://www.thinethwic.online/"
                           }
                           maxLength={48}
                           className="h-10 border-amber-900/20 bg-white text-slate-900"
@@ -730,7 +730,7 @@ function NewYearGreeting() {
                       setIntro("A NEW CHAPTER BEGINS");
                       setGreeting("HAPPY NEW YEAR");
                       setClosing("WITH WARM WISHES");
-                      setSignature("https://thinethwic.netlify.app/");
+                      setSignature("https://www.thinethwic.online/");
                       setDesign(initialCardDesign);
                     }}
                     className="w-full border-amber-900/20 bg-white/80 text-slate-800 hover:bg-white"

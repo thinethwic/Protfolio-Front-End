@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thinethwic.netlify.app/sitemap.xml
+Sitemap: https://www.thinethwic.online/sitemap.xml
