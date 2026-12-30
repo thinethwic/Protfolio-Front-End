@@ -563,6 +563,15 @@
   }
 }
 
+.new-year-card-dialog {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.new-year-card-dialog::-webkit-scrollbar {
+  display: none;
+}
+
 @media (max-width: 640px) {
   .portrait-3d-stage {
     height: 29rem;

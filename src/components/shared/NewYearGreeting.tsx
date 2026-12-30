@@ -27,6 +27,44 @@ const wishes = [
   ],
 ];
 
+const cardThemes = {
+  midnight: { background: "#101923", accent: "#e6cf98", text: "#fff8e8" },
+  evergreen: { background: "#10251f", accent: "#a8dbb7", text: "#f1fff5" },
+  sunset: { background: "#3a1e2d", accent: "#ffc18e", text: "#fff4eb" },
+  ocean: { background: "#10283a", accent: "#8bd5e8", text: "#effaff" },
+} as const;
+
+const cardFonts = {
+  classic: "Georgia, serif",
+  modern: "Arial, sans-serif",
+  elegant: "Palatino Linotype, Book Antiqua, serif",
+  playful: "Trebuchet MS, sans-serif",
+} as const;
+
+function isCardFont(font: string): font is keyof typeof cardFonts {
+  return Object.prototype.hasOwnProperty.call(cardFonts, font);
+}
+
+type CardDesign = {
+  background: string;
+  accent: string;
+  text: string;
+  font: keyof typeof cardFonts;
+  frame: boolean;
+  ring: boolean;
+  fireworks: boolean;
+  sparkles: boolean;
+};
+
+const initialCardDesign: CardDesign = {
+  ...cardThemes.midnight,
+  font: "classic",
+  frame: true,
+  ring: true,
+  fireworks: true,
+  sparkles: true,
+};
+
 async function createCardImage(svg: SVGSVGElement, year: number) {
   const markup = new XMLSerializer().serializeToString(svg);
   const imageUrl = URL.createObjectURL(
@@ -80,27 +118,27 @@ function downloadCardImage(file: File) {
 function NewYearGreeting() {
   const [open, setOpen] = useState(false);
   const [cardOpened, setCardOpened] = useState(false);
-  const [year, setYear] = useState<number>();
+  const [year, setYear] = useState(2027);
   const [name, setName] = useState("");
   const [wishIndex, setWishIndex] = useState(0);
+  const [wish, setWish] = useState(wishes[0]);
+  const [intro, setIntro] = useState("A NEW CHAPTER BEGINS");
+  const [greeting, setGreeting] = useState("HAPPY NEW YEAR");
+  const [closing, setClosing] = useState("WITH WARM WISHES");
+  const [signature, setSignature] = useState("https://thinethwic.netlify.app/");
+  const [design, setDesign] = useState<CardDesign>(initialCardDesign);
   const [cardError, setCardError] = useState("");
   const [cardStatus, setCardStatus] = useState("");
   const cardRef = useRef<SVGSVGElement>(null);
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const today = new Date();
-    const month = today.getMonth();
-    const greetingYear =
-      month === 11 ? today.getFullYear() + 1 : today.getFullYear();
-    setYear(greetingYear);
     setOpen(true);
   }, []);
 
   const dismiss = () => setOpen(false);
-  const displayedYear = year ?? new Date().getFullYear();
+  const displayedYear = year;
   const recipient = name.trim() || "Someone special";
-  const wish = wishes[wishIndex];
   const cardTransition = shouldReduceMotion
     ? { duration: 0 }
     : { duration: 0.42, ease: [0.22, 1, 0.36, 1] as const };
@@ -140,6 +178,15 @@ function NewYearGreeting() {
     }
   };
 
+  const updateDesign = <Key extends keyof CardDesign>(
+    key: Key,
+    value: CardDesign[Key],
+  ) => setDesign((current) => ({ ...current, [key]: value }));
+
+  const applyCardTheme = (theme: keyof typeof cardThemes) => {
+    setDesign((current) => ({ ...current, ...cardThemes[theme] }));
+  };
+
   return (
     <Dialog
       open={open}
@@ -147,7 +194,7 @@ function NewYearGreeting() {
         if (!nextOpen) dismiss();
       }}
     >
-      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-hidden border-0 bg-transparent p-0 shadow-none sm:max-w-lg">
+      <DialogContent className="new-year-card-dialog max-h-[calc(100dvh-2rem)] overflow-y-auto border-0 bg-transparent p-0 shadow-none sm:max-w-2xl">
         <AnimatePresence mode="wait" initial={false}>
           {!cardOpened ? (
             <motion.section
@@ -160,7 +207,7 @@ function NewYearGreeting() {
               animate={{ opacity: 1, rotateY: 0, y: 0 }}
               exit={{ opacity: 0, rotateY: shouldReduceMotion ? 0 : 12 }}
               transition={cardTransition}
-              className="relative isolate flex min-h-[460px] flex-col items-center justify-between overflow-hidden rounded-[32px] border border-amber-200/30 bg-gradient-to-br from-neutral-950 via-slate-950 to-stone-950 px-7 py-9 text-center text-white shadow-[0_32px_100px_rgba(0,0,0,0.6)] sm:min-h-[500px] sm:px-10"
+              className="relative isolate mx-auto flex min-h-[460px] w-full max-w-xl flex-col items-center justify-between overflow-hidden rounded-[32px] border border-amber-200/30 bg-gradient-to-br from-neutral-950 via-slate-950 to-stone-950 px-7 py-9 text-center text-white shadow-[0_32px_100px_rgba(0,0,0,0.6)] sm:min-h-[500px] sm:px-10"
             >
               <div
                 aria-hidden="true"
@@ -244,9 +291,8 @@ function NewYearGreeting() {
                       x2="1"
                       y2="1"
                     >
-                      <stop stopColor="#080b10" />
-                      <stop offset="0.52" stopColor="#111923" />
-                      <stop offset="1" stopColor="#27221c" />
+                      <stop stopColor={design.background} />
+                      <stop offset="1" stopColor={design.background} />
                     </linearGradient>
                     <linearGradient
                       id="new-year-card-gold"
@@ -255,13 +301,17 @@ function NewYearGreeting() {
                       x2="0"
                       y2="1"
                     >
-                      <stop stopColor="#fff6d8" />
-                      <stop offset="0.48" stopColor="#dfc27c" />
-                      <stop offset="1" stopColor="#a47a39" />
+                      <stop stopColor={design.text} />
+                      <stop offset="0.48" stopColor={design.accent} />
+                      <stop offset="1" stopColor={design.accent} />
                     </linearGradient>
                     <radialGradient id="new-year-card-glow">
-                      <stop stopColor="#d9b66b" stopOpacity="0.3" />
-                      <stop offset="1" stopColor="#d9b66b" stopOpacity="0" />
+                      <stop stopColor={design.accent} stopOpacity="0.3" />
+                      <stop
+                        offset="1"
+                        stopColor={design.accent}
+                        stopOpacity="0"
+                      />
                     </radialGradient>
                   </defs>
                   <rect
@@ -282,93 +332,103 @@ function NewYearGreeting() {
                     r="220"
                     fill="url(#new-year-card-glow)"
                   />
-                  <circle
-                    cx="300"
-                    cy="355"
-                    r="145"
-                    fill="none"
-                    stroke="#d9bd7f"
-                    strokeOpacity="0.16"
-                    strokeWidth="28"
-                  />
-                  <circle
-                    cx="300"
-                    cy="355"
-                    r="126"
-                    fill="none"
-                    stroke="#e6cf98"
-                    strokeOpacity="0.42"
-                  />
-                  <rect
-                    x="18"
-                    y="18"
-                    width="564"
-                    height="744"
-                    rx="25"
-                    fill="none"
-                    stroke="#d8bd7f"
-                    strokeOpacity="0.46"
-                  />
-                  <rect
-                    x="28"
-                    y="28"
-                    width="544"
-                    height="724"
-                    rx="19"
-                    fill="none"
-                    stroke="#ffffff"
-                    strokeOpacity="0.12"
-                  />
-                  {[
-                    { x: 104, y: 172 },
-                    { x: 496, y: 182 },
-                  ].map((burst) => (
-                    <g
-                      key={`${burst.x}-${burst.y}`}
-                      transform={`translate(${burst.x} ${burst.y})`}
-                      stroke="#e6cf98"
-                      strokeOpacity="0.78"
-                      strokeWidth="1.5"
-                    >
-                      {Array.from({ length: 16 }, (_, index) => (
-                        <line
-                          key={index}
-                          x1="0"
-                          y1="-13"
-                          x2="0"
-                          y2={index % 2 === 0 ? "-39" : "-31"}
-                          transform={`rotate(${index * 22.5})`}
-                        />
-                      ))}
-                      <circle r="4" fill="#fff1c9" stroke="none" />
-                    </g>
-                  ))}
-                  {[
-                    [74, 286],
-                    [527, 295],
-                    [104, 590],
-                    [500, 574],
-                    [300, 102],
-                    [300, 680],
-                  ].map(([x, y], index) => (
-                    <path
-                      key={index}
-                      d={`M${x} ${y - 6} L${x + 2} ${y - 2} L${x + 6} ${y} L${x + 2} ${y + 2} L${x} ${y + 6} L${x - 2} ${y + 2} L${x - 6} ${y} L${x - 2} ${y - 2} Z`}
-                      fill="#f0d99f"
-                      opacity={index % 2 === 0 ? "0.9" : "0.58"}
-                    />
-                  ))}
+                  {design.ring && (
+                    <>
+                      <circle
+                        cx="300"
+                        cy="355"
+                        r="145"
+                        fill="none"
+                        stroke={design.accent}
+                        strokeOpacity="0.16"
+                        strokeWidth="28"
+                      />
+                      <circle
+                        cx="300"
+                        cy="355"
+                        r="126"
+                        fill="none"
+                        stroke={design.accent}
+                        strokeOpacity="0.42"
+                      />
+                    </>
+                  )}
+                  {design.frame && (
+                    <>
+                      <rect
+                        x="18"
+                        y="18"
+                        width="564"
+                        height="744"
+                        rx="25"
+                        fill="none"
+                        stroke={design.accent}
+                        strokeOpacity="0.46"
+                      />
+                      <rect
+                        x="28"
+                        y="28"
+                        width="544"
+                        height="724"
+                        rx="19"
+                        fill="none"
+                        stroke={design.text}
+                        strokeOpacity="0.12"
+                      />
+                    </>
+                  )}
+                  {design.fireworks &&
+                    [
+                      { x: 104, y: 172 },
+                      { x: 496, y: 182 },
+                    ].map((burst) => (
+                      <g
+                        key={`${burst.x}-${burst.y}`}
+                        transform={`translate(${burst.x} ${burst.y})`}
+                        stroke={design.accent}
+                        strokeOpacity="0.78"
+                        strokeWidth="1.5"
+                      >
+                        {Array.from({ length: 16 }, (_, index) => (
+                          <line
+                            key={index}
+                            x1="0"
+                            y1="-13"
+                            x2="0"
+                            y2={index % 2 === 0 ? "-39" : "-31"}
+                            transform={`rotate(${index * 22.5})`}
+                          />
+                        ))}
+                        <circle r="4" fill={design.text} stroke="none" />
+                      </g>
+                    ))}
+                  {design.sparkles &&
+                    [
+                      [74, 286],
+                      [527, 295],
+                      [104, 590],
+                      [500, 574],
+                      [300, 102],
+                      [300, 680],
+                    ].map(([x, y], index) => (
+                      <path
+                        key={index}
+                        d={`M${x} ${y - 6} L${x + 2} ${y - 2} L${x + 6} ${y} L${x + 2} ${y + 2} L${x} ${y + 6} L${x - 2} ${y + 2} L${x - 6} ${y} L${x - 2} ${y - 2} Z`}
+                        fill={design.accent}
+                        opacity={index % 2 === 0 ? "0.9" : "0.58"}
+                      />
+                    ))}
                   <text
                     x="300"
                     y="258"
                     textAnchor="middle"
-                    fill="#d9c18b"
-                    fontFamily="Arial, sans-serif"
-                    fontSize="17"
+                    fill={design.accent}
+                    fontFamily={cardFonts[design.font]}
+                    fontSize={intro.length > 24 ? "13" : "17"}
                     fontWeight="600"
                     letterSpacing="6"
                   >
-                    A NEW CHAPTER BEGINS
+                    {intro}
                   </text>
                   <text
                     className="new-year-card-year"
@@ -376,36 +436,38 @@ function NewYearGreeting() {
                     y="390"
                     textAnchor="middle"
                     fill="url(#new-year-card-gold)"
-                    fontFamily="Georgia, serif"
+                    fontFamily={cardFonts[design.font]}
                     fontSize="116"
                     fontWeight="700"
                     letterSpacing="-7"
                   >
                     {displayedYear}
                   </text>
-                  <path
-                    d="M125 426 H475"
-                    stroke="#d9c18b"
-                    strokeOpacity="0.6"
-                  />
+                  {design.ring && (
+                    <path
+                      d="M125 426 H475"
+                      stroke={design.accent}
+                      strokeOpacity="0.6"
+                    />
+                  )}
                   <text
                     x="300"
                     y="472"
                     textAnchor="middle"
-                    fill="#fff8e8"
-                    fontFamily="Arial, sans-serif"
-                    fontSize="21"
+                    fill={design.text}
+                    fontFamily={cardFonts[design.font]}
+                    fontSize={greeting.length > 18 ? "17" : "21"}
                     fontWeight="700"
                     letterSpacing="5"
                   >
-                    HAPPY NEW YEAR
+                    {greeting}
                   </text>
                   <text
                     x="300"
                     y="526"
                     textAnchor="middle"
-                    fill="#e8d39f"
-                    fontFamily="Georgia, serif"
+                    fill={design.accent}
+                    fontFamily={cardFonts[design.font]}
                     fontSize={recipient.length > 22 ? "20" : "24"}
                     fontStyle="italic"
                   >
@@ -415,9 +477,9 @@ function NewYearGreeting() {
                     x="300"
                     y="616"
                     textAnchor="middle"
-                    fill="#f5f3eb"
-                    fontFamily="Arial, sans-serif"
-                    fontSize="19"
+                    fill={design.text}
+                    fontFamily={cardFonts[design.font]}
+                    fontSize="17"
                   >
                     <tspan x="300" dy="0">
                       {wish[0]}
@@ -430,54 +492,262 @@ function NewYearGreeting() {
                     x="300"
                     y="712"
                     textAnchor="middle"
-                    fill="#e8d39f"
-                    fontFamily="Arial, sans-serif"
+                    fill={design.accent}
+                    fontFamily={cardFonts[design.font]}
                     fontSize="13"
                     fontWeight="600"
                     letterSpacing="4"
                   >
                     <tspan x="300" dy="0">
-                      WITH WARM WISHES
+                      {closing}
                     </tspan>
                     <tspan
                       x="300"
                       dy="24"
-                      fontSize="11"
+                      fontSize={signature.length > 36 ? "8" : "11"}
                       letterSpacing="1"
                     >
-                      https://thinethwic.netlify.app/
+                      {signature}
                     </tspan>
                   </text>
                 </svg>
 
-                <div className="mt-4 space-y-2">
-                  <label
-                    htmlFor="new-year-recipient"
-                    className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-600"
-                  >
-                    Personalize your card
-                  </label>
-                  <Input
-                    id="new-year-recipient"
-                    value={name}
-                    onChange={(event) => {
-                      setName(event.target.value);
-                      setCardError("");
-                      setCardStatus("");
+                <div className="mt-5 space-y-5 rounded-2xl border border-amber-900/10 bg-white/55 p-4">
+                  <div>
+                    <h3 className="text-sm font-bold text-slate-900">
+                      Card text
+                    </h3>
+                    <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                      <label className="space-y-1 text-xs font-semibold text-slate-600">
+                        Year
+                        <Input
+                          type="number"
+                          min="2000"
+                          max="9999"
+                          step="1"
+                          value={displayedYear}
+                          onChange={(event) => {
+                            const nextYear = Number(event.target.value);
+                            if (
+                              Number.isInteger(nextYear) &&
+                              nextYear >= 2000 &&
+                              nextYear <= 9999
+                            ) {
+                              setYear(nextYear);
+                            }
+                          }}
+                          className="h-10 border-amber-900/20 bg-white text-slate-900"
+                        />
+                      </label>
+                      <label className="space-y-1 text-xs font-semibold text-slate-600">
+                        Recipient
+                        <Input
+                          value={name}
+                          onChange={(event) => setName(event.target.value)}
+                          maxLength={32}
+                          placeholder="Someone special"
+                          className="h-10 border-amber-900/20 bg-white text-slate-900 placeholder:text-slate-500"
+                        />
+                      </label>
+                      <label className="space-y-1 text-xs font-semibold text-slate-600">
+                        Small heading
+                        <Input
+                          value={intro}
+                          onChange={(event) => setIntro(event.target.value)}
+                          maxLength={32}
+                          className="h-10 border-amber-900/20 bg-white text-slate-900"
+                        />
+                      </label>
+                      <label className="space-y-1 text-xs font-semibold text-slate-600">
+                        Main greeting
+                        <Input
+                          value={greeting}
+                          onChange={(event) => setGreeting(event.target.value)}
+                          maxLength={24}
+                          className="h-10 border-amber-900/20 bg-white text-slate-900"
+                        />
+                      </label>
+                      <label className="space-y-1 text-xs font-semibold text-slate-600">
+                        Wish (line 1)
+                        <Input
+                          value={wish[0]}
+                          onChange={(event) =>
+                            setWish([event.target.value, wish[1]])
+                          }
+                          maxLength={44}
+                          className="h-10 border-amber-900/20 bg-white text-slate-900"
+                        />
+                      </label>
+                      <label className="space-y-1 text-xs font-semibold text-slate-600">
+                        Wish (line 2)
+                        <Input
+                          value={wish[1]}
+                          onChange={(event) =>
+                            setWish([wish[0], event.target.value])
+                          }
+                          maxLength={44}
+                          className="h-10 border-amber-900/20 bg-white text-slate-900"
+                        />
+                      </label>
+                      <label className="space-y-1 text-xs font-semibold text-slate-600">
+                        Sign-off
+                        <Input
+                          value={closing}
+                          onChange={(event) => setClosing(event.target.value)}
+                          maxLength={28}
+                          className="h-10 border-amber-900/20 bg-white text-slate-900"
+                        />
+                      </label>
+                      <label className="space-y-1 text-xs font-semibold text-slate-600">
+                        Website / signature
+                        <Input
+                          value={signature}
+                          onChange={(event) => setSignature(event.target.value)}
+                          disabled={
+                            signature === "https://thinethwic.netlify.app/"
+                          }
+                          maxLength={48}
+                          className="h-10 border-amber-900/20 bg-white text-slate-900"
+                        />
+                      </label>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="text-sm font-bold text-slate-900">
+                      Colors and style
+                    </h3>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {(
+                        Object.keys(cardThemes) as Array<
+                          keyof typeof cardThemes
+                        >
+                      ).map((theme) => (
+                        <button
+                          key={theme}
+                          type="button"
+                          onClick={() => applyCardTheme(theme)}
+                          aria-pressed={
+                            design.background ===
+                              cardThemes[theme].background &&
+                            design.accent === cardThemes[theme].accent
+                          }
+                          className="flex items-center gap-2 rounded-full border border-amber-900/15 bg-white px-3 py-1.5 text-xs font-semibold capitalize text-slate-700 hover:border-amber-700"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="h-4 w-4 rounded-full border border-black/10"
+                            style={{
+                              backgroundColor: cardThemes[theme].accent,
+                            }}
+                          />
+                          {theme}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="mt-3 grid grid-cols-3 gap-2">
+                      {(
+                        [
+                          ["Background", "background"],
+                          ["Accent", "accent"],
+                          ["Text", "text"],
+                        ] as const
+                      ).map(([label, key]) => (
+                        <label
+                          key={key}
+                          className="flex min-w-0 flex-col gap-1 text-xs font-semibold text-slate-600"
+                        >
+                          {label}
+                          <Input
+                            type="color"
+                            value={design[key]}
+                            onChange={(event) =>
+                              updateDesign(key, event.target.value)
+                            }
+                            aria-label={`${label} color`}
+                            className="h-10 cursor-pointer border-amber-900/20 bg-white p-1"
+                          />
+                        </label>
+                      ))}
+                    </div>
+                    <label className="mt-3 block space-y-1 text-xs font-semibold text-slate-600">
+                      Font style
+                      <select
+                        value={design.font}
+                        onChange={(event) => {
+                          if (isCardFont(event.target.value)) {
+                            updateDesign("font", event.target.value);
+                          }
+                        }}
+                        className="h-10 w-full rounded-2xl border border-amber-900/20 bg-white px-3 text-sm text-slate-900"
+                      >
+                        <option value="classic">Classic serif</option>
+                        <option value="modern">Modern sans-serif</option>
+                        <option value="elegant">Elegant serif</option>
+                        <option value="playful">Playful sans-serif</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <fieldset>
+                    <legend className="text-sm font-bold text-slate-900">
+                      Decorations
+                    </legend>
+                    <div className="mt-2 grid grid-cols-2 gap-2 text-xs font-medium text-slate-700 sm:grid-cols-4">
+                      {(
+                        [
+                          ["Border", "frame"],
+                          ["Center rings", "ring"],
+                          ["Fireworks", "fireworks"],
+                          ["Sparkles", "sparkles"],
+                        ] as const
+                      ).map(([label, key]) => (
+                        <label
+                          key={key}
+                          className="flex items-center gap-2 rounded-xl bg-white/75 px-3 py-2"
+                        >
+                          <input
+                            type="checkbox"
+                            checked={design[key]}
+                            onChange={(event) =>
+                              updateDesign(key, event.target.checked)
+                            }
+                            className="accent-amber-700"
+                          />
+                          {label}
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => {
+                      setName("");
+                      setYear(2027);
+                      setWishIndex(0);
+                      setWish(wishes[0]);
+                      setIntro("A NEW CHAPTER BEGINS");
+                      setGreeting("HAPPY NEW YEAR");
+                      setClosing("WITH WARM WISHES");
+                      setSignature("https://thinethwic.netlify.app/");
+                      setDesign(initialCardDesign);
                     }}
-                    maxLength={32}
-                    placeholder="Add a name (optional)"
-                    className="border-amber-900/20 bg-white/80 text-slate-900 placeholder:text-slate-500"
-                  />
+                    className="w-full border-amber-900/20 bg-white/80 text-slate-800 hover:bg-white"
+                  >
+                    Reset all customizations
+                  </Button>
                 </div>
 
                 <div className="mt-3 flex gap-2">
                   <Button
                     type="button"
                     variant="outline"
-                    onClick={() =>
-                      setWishIndex((current) => (current + 1) % wishes.length)
-                    }
+                    onClick={() => {
+                      const nextWish = (wishIndex + 1) % wishes.length;
+                      setWishIndex(nextWish);
+                      setWish(wishes[nextWish]);
+                    }}
                     className="flex-1 border-amber-900/20 bg-white/70 text-slate-800 hover:bg-white"
                   >
                     <RefreshCw className="h-4 w-4" />
